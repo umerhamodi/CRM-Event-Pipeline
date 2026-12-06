@@ -1,0 +1,7 @@
+event_id,deal_id,event_time,stage,amount_cents
+e01,d01,2026-01-01T09:00:00Z,lead,150000
+e02,d01,2026-01-03T09:00:00Z,proposal,150000
+e03,d02,2026-01-01T10:00:00Z,lead,200000
+e04,d02,2026-01-04T09:00:00Z,won,200000
+e05,d03,2026-01-03T11:00:00Z,lost,125000
+

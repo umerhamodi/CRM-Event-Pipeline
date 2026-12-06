@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Event Console • Revenue Operations</title><link rel="stylesheet" href="/style.css"><script defer src="/dashboard.js"></script></head>
+<body>
+<header class="top"><div class="top-inner"><div class="brand"><span class="logo" aria-hidden="true">↗</span><div><strong>CRM Event Console</strong><small>Revenue operations workspace</small></div></div><span class="badge"><i></i> Synthetic demo</span></div></header>
+<main>
+<div class="trail">REVENUE OPERATIONS <span>/</span> PIPELINE OBSERVABILITY</div>
+<section class="hero" aria-labelledby="heading"><div><div class="eyebrow">DATA QUALITY &amp; SALES ANALYTICS</div><h1 id="heading">Pipeline overview</h1><p>Inspect the operational impact of incoming CRM events.</p></div><div class="hero-flow"><b>CSV</b><span>→</span><b>SQLite</b><span>→</span><b>Metrics</b></div></section>
+<section class="controls" aria-label="Batch controls"><div><strong>Sample data controls</strong><small>Run fixed batches to observe duplicates and late arrivals.</small></div><div class="buttons"><button data-action="seed">Load batch A</button><button data-action="increment">Load batch B</button><button data-action="replay" class="primary">Replay both</button><button data-action="reset" class="quiet">Reset</button></div></section>
+<p id="status" class="status" role="status">Loading workspace…</p>
+<section class="tiles" aria-label="Key metrics">
+<div class="tile"><span>OPEN PIPELINE</span><strong id="pipeline">—</strong><small>Current open deals at face value</small></div>
+<div class="tile"><span>CLOSED WIN RATE</span><strong id="win-rate">—</strong><small>Won ÷ (won + lost)</small></div>
+<div class="tile"><span>ACCEPTED EVENTS</span><strong id="events">—</strong><small>Distinct valid event IDs</small></div>
+<div class="tile"><span>QUARANTINED</span><strong id="quarantine">—</strong><small>Distinct invalid rows</small></div>
+</section>
+<div class="grid">
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">01 / LIFECYCLE</p><h2>Stage reach</h2><p>Unique deals ever recorded at each stage.</p></div><span class="pill">Historical</span></div><ul id="funnel" class="bars"></ul></section>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">02 / INGESTION</p><h2>Latest batch</h2><p>Replay should not add events.</p></div><span class="pill">Run audit</span></div><div class="run-name" id="run-name">No runs yet</div><div id="last-run" class="run-grid"></div><div id="rejects" class="rejects"></div></section>
+</div>
+<section class="panel ledger"><div class="panel-head"><div><p class="eyebrow">03 / MATERIALIZED VIEW</p><h2>Current deals</h2><p>Latest event per deal, ordered by event time.</p></div><div class="ledger-tools"><label for="stage" class="sr">Filter by deal stage</label><select id="stage"><option value="all">All stages</option><option value="lead">Lead</option><option value="qualified">Qualified</option><option value="proposal">Proposal</option><option value="won">Won</option><option value="lost">Lost</option></select><a class="export" id="export" href="/api/export">Download CSV</a></div></div><div class="tablewrap"><table><thead><tr><th>Deal ID</th><th>Latest activity (UTC)</th><th>Stage</th><th>Amount</th></tr></thead><tbody id="deals"></tbody></table></div></section>
+<footer><span>CRM EVENT CONSOLE</span><span>Demo data only · no external integrations</span></footer>
+</main></body></html>
